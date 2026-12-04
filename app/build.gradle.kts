@@ -51,7 +51,8 @@ if (nativeRuntime) {
         inputs.dir(rootProject.file("native-runtime/compile-stubs"))
         inputs.file(rootProject.file("native-runtime/build-bootstrap.sh"))
         outputs.file(layout.buildDirectory.file("generated/spotifyRuntime/assets/spotify-runtime/bootstrap.dex"))
-        commandLine("bash", rootProject.file("native-runtime/build-bootstrap.sh").absolutePath)
+        // On Windows, process lookup finds System32's WSL launcher before Git Bash on PATH.
+        commandLine(providers.gradleProperty("bashExecutable").getOrElse("bash"), rootProject.file("native-runtime/build-bootstrap.sh").absolutePath)
     }
     tasks.named("preBuild").configure { dependsOn(bootstrap) }
 }
@@ -105,12 +106,15 @@ val spotifyBaseArtifact = providers.gradleProperty("spotifyBaseArtifact").map { 
     .orElse(rootProject.file("native-runtime/artifacts/spotify-9.2.4.2135.base.apk")).filter { it.isFile }
 val spotifyOrbitArtifact = providers.gradleProperty("spotifyOrbitArtifact").map { rootProject.file(it) }
     .orElse(rootProject.file("native-runtime/artifacts/spotify-9.2.4.2135.orbit.so")).filter { it.isFile }
+// A Spotifeur APK built with the engine already carries both files, e.g. one pulled from a phone with adb.
+val spotifeurRuntimeApk = providers.gradleProperty("spotifeurRuntimeApk").map { rootProject.file(it) }
 val useExtractedArtifacts = !providers.gradleProperty("spotifyArtifact").isPresent && spotifyBaseArtifact.isPresent && spotifyOrbitArtifact.isPresent
 
 tasks.register("prepareSpotifyRuntime") {
     group = "build"
     description = "Extract the pinned native engine from the locally supplied Spotify APKM."
-    if (useExtractedArtifacts) {
+    if (spotifeurRuntimeApk.isPresent) inputs.file(spotifeurRuntimeApk)
+    else if (useExtractedArtifacts) {
         inputs.file(spotifyBaseArtifact)
         inputs.file(spotifyOrbitArtifact)
     } else inputs.file(spotifyArtifact)
@@ -142,7 +146,14 @@ tasks.register("prepareSpotifyRuntime") {
                 }
             }
         }
-        if (useExtractedArtifacts) {
+        if (spotifeurRuntimeApk.isPresent) ZipFile(spotifeurRuntimeApk.get()).use { apk ->
+            fun entry(name: String) = apk.getInputStream(apk.getEntry(name) ?: error("Missing $name"))
+            // engine.jar is written deterministically from the pinned base.apk, so its hash is pinned too.
+            copyChecked(entry("assets/spotify-runtime/engine.jar"), assets.resolve("engine.jar"),
+                "07e86357af88f7d0c7b8448707798d2b8c62551e969a7d2b0fce82522cea3100")
+            copyChecked(entry("lib/arm64-v8a/liborbit-jni-spotify.so"), libs.resolve("liborbit-jni-spotify.so"),
+                "25911630321ee57f033a1191291becbd84a7f266224c2fbb522b3cf1a8659f65")
+        } else if (useExtractedArtifacts) {
             extractBase(spotifyBaseArtifact.get().inputStream())
             copyChecked(spotifyOrbitArtifact.get().inputStream(), libs.resolve("liborbit-jni-spotify.so"),
                 "25911630321ee57f033a1191291becbd84a7f266224c2fbb522b3cf1a8659f65")
