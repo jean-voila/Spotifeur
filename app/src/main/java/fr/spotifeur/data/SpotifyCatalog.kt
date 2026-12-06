@@ -69,7 +69,11 @@ internal class SpotifyCatalog(
 
     suspend fun hydrate(uris: List<String>): List<Music> = coroutineScope {
         val valid = uris.mapNotNull(::canonicalMusicUri)
-        val missing = valid.distinct().filter { musicCache[it] == null }
+        // An artist or album known only without its picture (from an older, lighter listing) is read again.
+        val missing = valid.distinct().filter { uri ->
+            val known = musicCache[uri]
+            known == null || (known.imageUrl == null && (known.kind == MusicKind.Artist || known.kind == MusicKind.Album))
+        }
         val background = kotlin.coroutines.coroutineContext[BackgroundRequestsKey] != null
         if (background && missing.isNotEmpty() && android.os.SystemClock.elapsedRealtime() < backgroundPausedUntil) {
             throw SpotifyFailure("Spotify metadata: paused after refusals.")
@@ -403,7 +407,11 @@ internal class SpotifyCatalog(
     catch (_: java.io.IOException) { null }
     catch (_: org.json.JSONException) { null }
 
-    private fun remember(items: List<Music>) = items.forEach { musicCache[it.id] = it }
+    /** Related artists and inline albums come without pictures: they never erase one already known. */
+    private fun remember(items: List<Music>) = items.forEach { item ->
+        val known = musicCache[item.id]?.imageUrl
+        musicCache[item.id] = if (item.imageUrl == null && known != null) item.copy(imageUrl = known) else item
+    }
 }
 
 private const val PLAYLIST_PAGE = 100
