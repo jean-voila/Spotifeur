@@ -28,7 +28,14 @@ It checks both SHA-256 hashes and stops if they differ.
 # or place the extracted files at
 #   native-runtime/artifacts/spotify-9.2.4.2135.base.apk
 #   native-runtime/artifacts/spotify-9.2.4.2135.orbit.so
+
+# or reuse the engine of an installed Spotifeur build (hash-checked the same way)
+adb pull "$(adb shell pm path fr.spotifeur | sed 's/package://')" spotifeur.apk
+./gradlew :app:assembleDebug -PspotifeurRuntimeApk=spotifeur.apk
 ```
+
+On Windows, Gradle's process lookup finds the WSL launcher in System32 before Git Bash, so pass
+`-PbashExecutable="C:/Program Files/Git/bin/bash.exe"` for the bootstrap step.
 
 Nothing is downloaded automatically. The engine is ARM64 only.
 
