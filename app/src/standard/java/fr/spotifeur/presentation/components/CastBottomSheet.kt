@@ -165,18 +165,18 @@ fun CastBottomSheet(
     onDismiss: () -> Unit,
     onExpansionChanged: (Float) -> Unit = {}
 ) {
-    val routes by playerViewModel.castRoutes.collectAsStateWithLifecycle()
-    val selectedRoute by playerViewModel.selectedRoute.collectAsStateWithLifecycle()
-    val routeVolume by playerViewModel.routeVolume.collectAsStateWithLifecycle()
-    val isRefreshing by playerViewModel.isRefreshingRoutes.collectAsStateWithLifecycle()
-    val isWifiEnabled by playerViewModel.isWifiEnabled.collectAsStateWithLifecycle()
-    val isWifiRadioOn by playerViewModel.isWifiRadioOn.collectAsStateWithLifecycle()
-    val wifiName by playerViewModel.wifiName.collectAsStateWithLifecycle()
-    val isBluetoothEnabled by playerViewModel.isBluetoothEnabled.collectAsStateWithLifecycle()
-    val bluetoothName by playerViewModel.bluetoothName.collectAsStateWithLifecycle()
-    val bluetoothAudioDeviceStates by playerViewModel.bluetoothAudioDeviceStates.collectAsStateWithLifecycle()
-    val isRemotePlaybackActive by playerViewModel.isRemotePlaybackActive.collectAsStateWithLifecycle()
-    val isCastConnecting by playerViewModel.isCastConnecting.collectAsStateWithLifecycle()
+    val routes by playerViewModel.cast.castRoutes.collectAsStateWithLifecycle()
+    val selectedRoute by playerViewModel.cast.selectedRoute.collectAsStateWithLifecycle()
+    val routeVolume by playerViewModel.cast.routeVolume.collectAsStateWithLifecycle()
+    val isRefreshing by playerViewModel.cast.isRefreshingRoutes.collectAsStateWithLifecycle()
+    val isWifiEnabled by playerViewModel.cast.isWifiEnabled.collectAsStateWithLifecycle()
+    val isWifiRadioOn by playerViewModel.cast.isWifiRadioOn.collectAsStateWithLifecycle()
+    val wifiName by playerViewModel.cast.wifiName.collectAsStateWithLifecycle()
+    val isBluetoothEnabled by playerViewModel.cast.isBluetoothEnabled.collectAsStateWithLifecycle()
+    val bluetoothName by playerViewModel.cast.bluetoothName.collectAsStateWithLifecycle()
+    val bluetoothAudioDeviceStates by playerViewModel.cast.bluetoothAudioDeviceStates.collectAsStateWithLifecycle()
+    val isRemotePlaybackActive by playerViewModel.cast.isRemotePlaybackActive.collectAsStateWithLifecycle()
+    val isCastConnecting by playerViewModel.cast.isCastConnecting.collectAsStateWithLifecycle()
     val trackVolume by playerViewModel.trackVolume.collectAsStateWithLifecycle()
     val isPlaying = playerViewModel.stablePlayerState.collectAsStateWithLifecycle().value.isPlaying
     val context = LocalContext.current
@@ -202,14 +202,14 @@ fun CastBottomSheet(
     ) {
         missingPermissions = missingCastPermissions(context, requiredPermissions)
         if (missingPermissions.isEmpty()) {
-            playerViewModel.refreshLocalConnectionInfo(refreshBluetoothDevices = true)
+            playerViewModel.cast.refreshConnectivity()
         }
     }
 
     LaunchedEffect(Unit) {
         missingPermissions = missingCastPermissions(context, requiredPermissions)
         if (missingPermissions.isEmpty()) {
-            playerViewModel.refreshLocalConnectionInfo(refreshBluetoothDevices = true)
+            playerViewModel.cast.refreshConnectivity()
         }
     }
 
@@ -375,16 +375,16 @@ fun CastBottomSheet(
                                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                     context.startActivity(intent)
                                 }
-                                else -> routes.firstOrNull { it.id == id }?.let { playerViewModel.selectRoute(it) }
+                                else -> routes.firstOrNull { it.id == id }?.let { playerViewModel.cast.selectRoute(it) }
                             }
                         },
                         onDisconnect = {
-                            playerViewModel.disconnect()
+                            playerViewModel.cast.disconnect()
                             onDismiss()
                         },
                         onVolumeChange = { value ->
                             if (uiState.activeDevice.isRemote) {
-                                playerViewModel.setRouteVolume(value.toInt())
+                                playerViewModel.cast.setRouteVolume(value.toInt())
                             } else {
                                 playerViewModel.setTrackVolume(value)
                             }
@@ -400,8 +400,8 @@ fun CastBottomSheet(
                             context.startActivity(intent)
                         },
                         onRefresh = {
-                            playerViewModel.refreshCastRoutes()
-                            playerViewModel.refreshLocalConnectionInfo(refreshBluetoothDevices = true)
+                            playerViewModel.cast.refreshCastRoutes()
+                            playerViewModel.cast.refreshConnectivity()
                         },
                         startWithControls = isRemoteSession
                     )

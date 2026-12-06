@@ -180,10 +180,12 @@ fun SettingsScreen(model: SpotifeurModel, navController: NavHostController) {
                 stringResource(R.string.search_source_youtube).takeIf { google != null })
                 .joinToString(" · ").ifEmpty { stringResource(R.string.settings_account_guest_subtitle) },
             Icons.AutoMirrored.Rounded.Logout) { open("account") }
-        val context = LocalContext.current
-        CategoryRow(stringResource(R.string.update_settings_title),
-            stringResource(R.string.update_installed, fr.spotifeur.BuildConfig.VERSION_NAME),
-            Icons.Rounded.Download) { fr.spotifeur.update.AppUpdater.get(context).check(manual = true) }
+        if (!fr.spotifeur.BuildConfig.FDROID) {
+            val context = LocalContext.current
+            CategoryRow(stringResource(R.string.update_settings_title),
+                stringResource(R.string.update_installed, fr.spotifeur.BuildConfig.VERSION_NAME),
+                Icons.Rounded.Download) { fr.spotifeur.update.checkForAppUpdate(context, manual = true) }
+        }
         CategoryRow(stringResource(R.string.diagnostics_title), stringResource(R.string.diagnostics_subtitle),
             Icons.Rounded.BugReport) { open("diagnostics") }
     }

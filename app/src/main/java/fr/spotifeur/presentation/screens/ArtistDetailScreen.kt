@@ -108,7 +108,6 @@ import fr.spotifeur.presentation.components.ShimmerBox
 import fr.spotifeur.presentation.components.AutoScrollingTextOnDemand
 import fr.spotifeur.presentation.components.subcomps.TightWrapText
 import fr.spotifeur.utils.formatDuration
-import fr.spotifeur.ui.theme.ExpTitleTypography
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.LaunchedEffect
 import fr.spotifeur.presentation.components.AlbumListItem

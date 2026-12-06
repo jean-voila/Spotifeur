@@ -1,0 +1,1 @@
+Skibidisong skips tracks it can't find on YouTube Music. Recording matching handles studio and live versions, quiet intros, artist names and classical credits better. Matches from v1.7.0 that weren't checked by ear are checked again in the background.

@@ -165,6 +165,8 @@ Without the APKM, `-PnativeRuntime=false` builds the app and runs the tests, but
 ./gradlew -PnativeRuntime=false :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
+Build the F-Droid edition with `./gradlew -Pfdroid=true :app:assembleRelease`. It plays local files and YouTube Music, and uses YouTube Music matches for tracks in a Spotify library. It leaves out the Spotify runtime, Google Cast and the GitHub updater.
+
 A build you make yourself is signed with your own key: uninstall a release build first (this erases the session and downloads).
 
 See [contributing](CONTRIBUTING.md), [issues](https://github.com/jean-voila/Spotifeur/issues)

@@ -204,7 +204,6 @@ import fr.spotifeur.presentation.viewmodel.PlayerViewModel
 import fr.spotifeur.presentation.components.subcomps.AutoSizingTextToFill
 import fr.spotifeur.presentation.components.subcomps.TightWrapText
 import fr.spotifeur.utils.formatDuration
-import fr.spotifeur.ui.theme.ExpTitleTypography
 import fr.spotifeur.presentation.screens.TabAnimation
 
 @androidx.annotation.OptIn(UnstableApi::class)

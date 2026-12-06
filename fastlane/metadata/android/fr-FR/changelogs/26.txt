@@ -1,0 +1,1 @@
+Skibidisong ignore les titres introuvables sur YouTube Music. La recherche distingue mieux les versions studio et live et tient mieux compte des intros calmes, des noms d’artistes et des crédits classiques. Les correspondances de la v1.7.0 non vérifiées à l’oreille sont réexaminées en arrière-plan.

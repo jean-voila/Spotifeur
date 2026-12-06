@@ -1,0 +1,9 @@
+Play music from YouTube Music and audio files stored on your phone. You can also browse your Spotify library and play matching recordings from YouTube Music when available.
+
+- Search for tracks, albums, artists and playlists across sources.
+- Create playlists that mix tracks from different sources. Import playlist links and CSV files, and export your playlists as CSV.
+- Reorder the play queue, see synced lyrics where available and browse your listening history.
+- Download music for offline playback. Set audio quality separately for Wi-Fi, mobile data and downloads.
+- Choose light or dark mode, artwork colors, player styles, home screen layout and gestures.
+
+The interface uses Material 3 Expressive and is available in English and French.

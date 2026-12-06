@@ -220,3 +220,7 @@ internal class AppUpdater private constructor(context: Context) {
         }
     }
 }
+
+internal fun checkForAppUpdate(context: Context, manual: Boolean = false) {
+    AppUpdater.get(context).check(manual)
+}

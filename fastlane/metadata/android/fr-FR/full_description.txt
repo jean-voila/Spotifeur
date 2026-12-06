@@ -1,0 +1,9 @@
+Écoutez YouTube Music et les fichiers audio de votre téléphone. Vous pouvez aussi parcourir votre bibliothèque Spotify et écouter les enregistrements correspondants sur YouTube Music lorsqu’ils sont disponibles.
+
+- Cherchez des titres, albums, artistes et playlists parmi toutes les sources.
+- Créez des playlists qui mélangent plusieurs sources. Importez des liens de playlists ou des fichiers CSV et exportez vos playlists en CSV.
+- Réorganisez la file d’attente, affichez les paroles synchronisées quand elles sont disponibles et retrouvez votre historique d’écoute.
+- Téléchargez de la musique pour l’écouter hors connexion. Réglez séparément la qualité audio pour le Wi-Fi, les données mobiles et les téléchargements.
+- Choisissez le thème, les couleurs des pochettes, le style du lecteur, la disposition de l’accueil et les gestes.
+
+L’interface Material 3 Expressive est disponible en français et en anglais.

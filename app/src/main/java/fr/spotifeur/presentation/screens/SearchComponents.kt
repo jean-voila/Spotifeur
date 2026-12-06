@@ -140,7 +140,6 @@ import fr.spotifeur.presentation.components.subcomps.AutoSizingTextToFill
 import fr.spotifeur.presentation.components.subcomps.TightWrapText
 import fr.spotifeur.presentation.components.MiniPlayerHeight
 import fr.spotifeur.utils.formatDuration
-import fr.spotifeur.ui.theme.ExpTitleTypography
 
 @Composable
 fun SearchResultSectionHeader(title: String) {

@@ -10,7 +10,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val nativeRuntime = providers.gradleProperty("nativeRuntime").map(String::toBoolean).getOrElse(true)
+val fdroid = providers.gradleProperty("fdroid").orNull == "true"
+val nativeRuntime = !fdroid && providers.gradleProperty("nativeRuntime").map(String::toBoolean).getOrElse(true)
 
 android {
     namespace = "fr.spotifeur"
@@ -24,6 +25,7 @@ android {
         versionCode = 26
         versionName = "1.7.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("boolean", "FDROID", fdroid.toString())
         buildConfigField("boolean", "NATIVE_RUNTIME", nativeRuntime.toString())
         buildConfigField("boolean", "FORCE_OFFLINE", project.hasProperty("spotifeurNoInternet").toString())
     }
@@ -31,6 +33,15 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+    val edition = if (fdroid) "fdroid" else "standard"
+    sourceSets.getByName("main").kotlin.directories.add(file("src/$edition/java").path)
+    if (fdroid) {
+        sourceSets.matching { it.name in setOf("debug", "release") }.configureEach {
+            manifest.srcFile("src/fdroid/AndroidManifest.xml")
+        }
+    } else {
+        sourceSets.getByName("androidTest").kotlin.directories.add(file("src/standardAndroidTest/java").path)
     }
     if (nativeRuntime) {
         // This supplied JNI version uses dotted FindClass names rejected by CheckJNI.
@@ -72,7 +83,6 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     // UI building blocks.
     implementation("androidx.navigation:navigation-compose:2.9.8")
-    implementation("androidx.compose.ui:ui-text-google-fonts:1.10.6")
     implementation("androidx.palette:palette-ktx:1.0.0")
     implementation("androidx.graphics:graphics-shapes:1.1.0")
     implementation("com.google.android.material:material:1.13.0")
@@ -81,8 +91,6 @@ dependencies {
     implementation("ir.mahozad.multiplatform:wavy-slider:2.2.0")
     implementation("com.github.racra:smooth-corner-rect-android-compose:v1.0.0")
     implementation("com.jakewharton.timber:timber:5.0.1")
-    implementation("androidx.mediarouter:mediarouter:1.8.1")
-    implementation("com.google.android.gms:play-services-cast-framework:22.1.0")
     implementation("androidx.media3:media3-database:1.11.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
     implementation("androidx.datastore:datastore-preferences:1.1.7")
@@ -93,6 +101,7 @@ dependencies {
     androidTestImplementation("androidx.media3:media3-exoplayer-dash:1.11.1")
 }
 
+if (!fdroid) apply(from = "standard-dependencies.gradle")
 
 // The runtime comes only from the APKM supplied by the user. Never download or
 // check the binary into Git. Keep its class loader separate from the app's.

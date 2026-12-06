@@ -11,6 +11,7 @@ import androidx.media3.datasource.DataSourceException
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
+import fr.spotifeur.BuildConfig
 import fr.spotifeur.data.AudioFileRecord
 import fr.spotifeur.data.AudioIndex
 import fr.spotifeur.data.Music
@@ -37,13 +38,13 @@ internal object YouTubeUris {
 
     /**
      * The address that plays [track] from YouTube Music, or null when it plays another way. Spotify
-     * tracks go through YouTube Music without a Spotify account, and in Skibidisong mode.
+     * tracks go through YouTube Music in the F-Droid build, without a Spotify account, or in Skibidisong mode.
      * [revision] changes the address of the same track, so the player reads it again.
      */
     fun of(
         track: Music,
         revision: Int = 0,
-        spotifyThroughYouTube: Boolean = !SpotifyAccount.signedIn || Skibidisong.isActive,
+        spotifyThroughYouTube: Boolean = BuildConfig.FDROID || !SpotifyAccount.signedIn || Skibidisong.isActive,
     ): Uri? {
         track.youTubeVideoId?.let { return Uri.parse("$SCHEME://track/$it") }
         if (track.isLocalTrack || !track.id.startsWith("spotify:track:") || !spotifyThroughYouTube) return null

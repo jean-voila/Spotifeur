@@ -110,6 +110,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.res.stringResource
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import fr.spotifeur.BuildConfig
 import fr.spotifeur.R
 import fr.spotifeur.presentation.components.CastBottomSheet
 import fr.spotifeur.utils.LyricsUtils
@@ -662,19 +663,21 @@ fun FullPlayerContent(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(height = 42.dp, width = 50.dp)
-                                    .clip(CircleShape)
-                                    .background(playerOnAccentColor.copy(alpha = 0.7f))
-                                    .clickable { showOutputSheet = true },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.rounded_cast_24),
-                                    contentDescription = stringResource(R.string.player_cd_cast),
-                                    tint = playerAccentColor
-                                )
+                            if (!BuildConfig.FDROID) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(height = 42.dp, width = 50.dp)
+                                        .clip(CircleShape)
+                                        .background(playerOnAccentColor.copy(alpha = 0.7f))
+                                        .clickable { showOutputSheet = true },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.rounded_cast_24),
+                                        contentDescription = stringResource(R.string.player_cd_cast),
+                                        tint = playerAccentColor
+                                    )
+                                }
                             }
                             Box(
                                 modifier = Modifier
@@ -793,7 +796,7 @@ fun FullPlayerContent(
         )
     }
 
-    if (showOutputSheet) {
+    if (!BuildConfig.FDROID && showOutputSheet) {
         CastBottomSheet(playerViewModel = playerViewModel, onDismiss = { showOutputSheet = false })
     }
 

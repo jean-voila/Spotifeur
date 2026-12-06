@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        fr.spotifeur.update.AppUpdater.get(this).check()
+        fr.spotifeur.update.checkForAppUpdate(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

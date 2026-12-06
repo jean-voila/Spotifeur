@@ -32,8 +32,6 @@ import java.net.Inet4Address
 import java.net.NetworkInterface
 
 /** What the Cast device reports while it plays the queue. */
-data class RemotePlayback(val isPlaying: Boolean, val positionMs: Long, val durationMs: Long, val index: Int)
-
 /**
  * Output devices for the cast panel. Bluetooth and system routes carry every track. Google Cast
  * receives local files only: a Spotify track stays on the phone, since sending it would mean taking

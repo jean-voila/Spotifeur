@@ -88,23 +88,6 @@ class PlayerViewModel(val model: SpotifeurModel, private val scope: CoroutineSco
     val likedSongs by lazy { Music(SpotifeurModel.LIKED_SONGS, context.getString(R.string.liked_title), context.getString(R.string.liked_subtitle), MusicKind.Playlist) }
 
     val cast = CastController(model) { sendToast(it) }
-    val castRoutes get() = cast.castRoutes
-    val selectedRoute get() = cast.selectedRoute
-    val isRefreshingRoutes get() = cast.isRefreshingRoutes
-    val isCastConnecting get() = cast.isCastConnecting
-    val isRemotePlaybackActive get() = cast.isRemotePlaybackActive
-    val routeVolume get() = cast.routeVolume
-    val isWifiEnabled get() = cast.isWifiEnabled
-    val isWifiRadioOn get() = cast.isWifiRadioOn
-    val wifiName get() = cast.wifiName
-    val isBluetoothEnabled get() = cast.isBluetoothEnabled
-    val bluetoothName get() = cast.bluetoothName
-    val bluetoothAudioDeviceStates get() = cast.bluetoothAudioDeviceStates
-    fun refreshCastRoutes() = cast.refreshCastRoutes()
-    fun refreshLocalConnectionInfo(@Suppress("UNUSED_PARAMETER") refreshBluetoothDevices: Boolean = false) = cast.refreshConnectivity()
-    fun selectRoute(route: androidx.mediarouter.media.MediaRouter.RouteInfo) = cast.selectRoute(route)
-    fun disconnect() = cast.disconnect()
-    fun setRouteVolume(volume: Int) = cast.setRouteVolume(volume)
     private val mutableTrackVolume = MutableStateFlow(1f)
     val trackVolume: StateFlow<Float> = mutableTrackVolume.asStateFlow()
     fun setTrackVolume(volume: Float) {
